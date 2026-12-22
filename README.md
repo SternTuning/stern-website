@@ -1,6 +1,6 @@
 # STERN
 
-Premium Mercedes-AMG tuning platform. Next.js 14, TypeScript, Tailwind, React Three Fiber.
+Premium Mercedes-AMG tuning platform. Next.js 15, TypeScript, Tailwind, React Three Fiber.
 
 ## Waitlist & backend
 
@@ -16,29 +16,11 @@ Signups from **Early Access** POST to `/api/waitlist`. To persist them and use a
 
 2. **Organizing signups:** Treat the waitlist as your first mailing list. When you’re ready, send one email for “early access is live” and later use the same list for product/news (with unsubscribe).
 
-No Resend key? The form still returns success in dev; in production you should set `RESEND_API_KEY` so signups are stored.
+Without `RESEND_API_KEY` the route answers 503 and the form shows an error, so set it wherever signups should work.
 
-### Testing the email API (PowerShell)
+The route accepts requests from the site's own origins only (plus localhost in development), up to 5 signups per visitor network and 50 in total per 10 minutes. The limits live in `lib/waitlist-guard.ts`. The visitor address comes from Cloudflare's `CF-Connecting-IP` header; without it all visitors share one limit.
 
-On Windows, `curl` is an alias for `Invoke-WebRequest`, which uses different syntax. Use one of these:
-
-**Option 1 — Invoke-RestMethod (simplest):**
-```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/test-email" -Method POST -ContentType "application/json" -Body '{"to":"solimanyassin@gmail.com"}'
-```
-
-**Option 2 — If you set RESEND_TEST_TO in .env.local**, you can POST with an empty body:
-```powershell
-Invoke-RestMethod -Uri "http://localhost:3000/api/test-email" -Method POST -ContentType "application/json" -Body "{}"
-```
-
-**Option 3 — Using curl.exe (real curl, not PowerShell’s alias):**
-```powershell
-curl.exe -X POST http://localhost:3000/api/test-email -H "Content-Type: application/json" -d "{\"to\": \"solimanyassin@gmail.com\"}"
-```
-
-Ensure the dev server is running (`npm run dev`) and `RESEND_API_KEY` is set in `.env.local`.  
-**If you get 503:** the API key isn’t loaded. Add `RESEND_API_KEY=re_xxxxx` to `.env.local` (replace with your real key from [resend.com](https://resend.com)), save, then **restart the dev server** so Next.js picks up the new env.
+To test signups locally, put the key in `.env.local`, run `npm run dev` and submit the form at `/early-access`. **If you get 503**, the API key isn’t loaded: save `.env.local` and restart the dev server.
 
 ## Company email (hello@yourdomain.com)
 
@@ -78,10 +60,12 @@ npm install
 npm run dev
 ```
 
+Checks: `npm run typecheck`, `npm run lint` and `npm test`.
+
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Deployment
 
 Every push to `main` is built and deployed automatically to the self-hosted server; server-only environment variables are configured there.
 
-CI (`.github/workflows/ci.yml`) runs `npm ci` and `npm run build` for pull requests and pushes to `main`.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run build` for pull requests and pushes to `main`.

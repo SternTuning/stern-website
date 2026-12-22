@@ -65,7 +65,7 @@ export function CompatibilityTable() {
               </tr>
             </thead>
             <tbody>
-              {ROWS.map((row, i) => (
+              {ROWS.map((row) => (
                 <tr
                   key={row.model}
                   className="border-b border-white/5 hover:bg-white/5 transition-colors duration-200"

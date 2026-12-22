@@ -2,7 +2,6 @@
  * Export STERN logo SVGs to PNG (for favicon, social, etc.).
  * Run: npm run export-logo
  */
-import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
