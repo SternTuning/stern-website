@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera } from '@react-three/drei';
 import { Suspense, useRef } from 'react';
-import type { Group } from 'three';
+import type { Group, Vector3 } from 'three';
 import { CarModel, PlaceholderCar, preloadCarModel } from './CarModel';
 import { Ground } from './Ground';
 import { Lighting } from './Lighting';
@@ -57,7 +57,7 @@ function Scene({
     const x = Math.sin(azimuth) * distance;
     const z = Math.cos(azimuth) * distance;
     camPos.current = { x, y: height, z };
-    camera.position.lerp(camPos.current as any, 0.04);
+    camera.position.lerp(camPos.current as Vector3, 0.04);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   });

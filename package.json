@@ -6,30 +6,39 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "export-logo": "node scripts/export-logo-png.mjs"
+    "lint": "eslint .",
+    "export-logo": "node scripts/export-logo-png.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@react-three/drei": "^9.92.7",
-    "@react-three/fiber": "^8.15.12",
-    "framer-motion": "^10.16.16",
-    "next": "14.2.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^11.18.2",
+    "next": "15.5.31",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
     "resend": "^6.9.4",
     "three": "^0.160.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@types/node": "^20.10.6",
-    "@types/react": "^18.2.46",
-    "@types/react-dom": "^18.2.18",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "@types/three": "^0.160.0",
     "autoprefixer": "^10.4.16",
-    "eslint": "^8.56.0",
-    "eslint-config-next": "14.2.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8.4.33",
-    "sharp": "^0.33.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }
