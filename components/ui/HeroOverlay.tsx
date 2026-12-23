@@ -18,7 +18,7 @@ export function HeroOverlay({ scrollProgress = 0 }: { scrollProgress?: number })
     <>
       <div className="absolute inset-0 pointer-events-none z-10 flex flex-col">
         <header className="flex items-center justify-between gap-3 px-4 py-4 pointer-events-auto sm:px-6 md:px-10 md:py-6">
-          <Link href="/" className="text-stern-offwhite hover:opacity-80 transition-opacity duration-200">
+          <Link href="/" aria-label="STERN home" className="text-stern-offwhite hover:opacity-80 transition-opacity duration-200">
             <SternLogo className="h-9 w-9 md:h-12 md:w-12" />
           </Link>
           <div className="pointer-events-auto min-w-0">
