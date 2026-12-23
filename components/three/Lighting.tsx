@@ -1,6 +1,17 @@
 'use client';
 
-import { Environment } from '@react-three/drei';
+import { Environment, useEnvironment } from '@react-three/drei';
+import { Suspense, useEffect } from 'react';
+import { AssetErrorBoundary } from './AssetErrorBoundary';
+
+const ENVIRONMENT_PRESET = 'night';
+
+function NightEnvironment() {
+  const texture = useEnvironment({ preset: ENVIRONMENT_PRESET });
+  // The texture stays cached between visits; without this it keeps the unmounted renderer alive.
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <Environment map={texture} environmentIntensity={0.6} background={false} />;
+}
 
 export function Lighting({ isMobile = false }: { isMobile?: boolean }) {
   return (
@@ -29,11 +40,15 @@ export function Lighting({ isMobile = false }: { isMobile?: boolean }) {
         <>
           <pointLight position={[0, 15, 2]} intensity={0.4} distance={40} decay={2} />
           <pointLight position={[-3, 3, 5]} intensity={0.3} distance={25} color="#fff8f0" />
-          <Environment
-            preset="night"
-            environmentIntensity={0.6}
-            background={false}
-          />
+          {/* Reflections come from a third-party CDN: the car must render without them. */}
+          <AssetErrorBoundary
+            fallback={null}
+            onError={() => useEnvironment.clear({ preset: ENVIRONMENT_PRESET })}
+          >
+            <Suspense fallback={null}>
+              <NightEnvironment />
+            </Suspense>
+          </AssetErrorBoundary>
         </>
       )}
     </>

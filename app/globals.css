@@ -18,10 +18,10 @@ html {
   overflow-x: hidden;
 }
 
+/* No overflow here: it would make body a scroll container and stop the sticky hero from sticking. */
 body {
   background: var(--stern-black);
   color: var(--stern-offwhite);
-  overflow-x: hidden;
 }
 
 ::selection {
