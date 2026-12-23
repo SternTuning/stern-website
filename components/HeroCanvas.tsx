@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
+import { HeroMobileFallback } from './HeroMobileFallback';
 
 // Defer 3D bundle until after first paint so overlay and LCP are fast
 const CarShowroom = dynamic(
@@ -33,6 +34,7 @@ export function HeroCanvas({ scrollProgress: scrollProgressProp, embedded }: Her
   const [loadCanvas, setLoadCanvas] = useState(false);
   const [canvasInView, setCanvasInView] = useState(true);
   const [shouldReduce3D, setShouldReduce3D] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
 
@@ -65,11 +67,27 @@ export function HeroCanvas({ scrollProgress: scrollProgressProp, embedded }: Her
     const el = stickyRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([e]) => setCanvasInView(e.isIntersecting),
+      // Entries queue up while the main thread is busy; only the last one is current.
+      (entries) => setCanvasInView(entries[entries.length - 1].isIntersecting),
       { threshold: 0.1, rootMargin: '0px' }
     );
     io.observe(el);
     return () => io.disconnect();
+  }, [loadCanvas]);
+
+  // A lost WebGL context leaves the canvas blank until the browser restores it, if it ever does.
+  // These events do not bubble, so listen in the capture phase.
+  useEffect(() => {
+    const el = stickyRef.current;
+    if (!el) return;
+    const onLost = () => setContextLost(true);
+    const onRestored = () => setContextLost(false);
+    el.addEventListener('webglcontextlost', onLost, true);
+    el.addEventListener('webglcontextrestored', onRestored, true);
+    return () => {
+      el.removeEventListener('webglcontextlost', onLost, true);
+      el.removeEventListener('webglcontextrestored', onRestored, true);
+    };
   }, [loadCanvas]);
 
   const onScroll = useCallback(() => {
@@ -113,6 +131,11 @@ export function HeroCanvas({ scrollProgress: scrollProgressProp, embedded }: Her
         </CanvasErrorBoundary>
       ) : (
         <div className="absolute inset-0 bg-stern-black" />
+      )}
+      {contextLost && (
+        <div className="absolute inset-0 overflow-hidden">
+          <HeroMobileFallback />
+        </div>
       )}
     </div>
   );
