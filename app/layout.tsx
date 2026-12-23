@@ -8,14 +8,21 @@ const inter = Inter({
   display: 'swap',
 });
 
+// Page titles, canonicals and Open Graph text come from each page's own metadata.
 export const metadata: Metadata = {
-  title: 'STERN — Engineered for those who know the difference.',
+  metadataBase: new URL('https://www.sterntuning.com'),
+  title: {
+    default: 'STERN — Engineered for those who know the difference.',
+    template: '%s — STERN',
+  },
   description:
     'Premium Mercedes-AMG tuning platform. ECU flash, CPC tuning, live datalogging, map switching.',
-  icons: {
-    icon: '/stern-icon.svg',
-    apple: '/stern-icon.svg',
+  openGraph: {
+    type: 'website',
+    siteName: 'STERN',
+    url: './',
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({
@@ -25,9 +32,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <head>
-        <link rel="preload" href="/models/c43-optimized.glb" as="fetch" crossOrigin="anonymous" />
-      </head>
       <body className="min-h-screen bg-stern-black font-sans text-stern-offwhite antialiased">
         {children}
       </body>

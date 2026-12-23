@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SternLogo } from '@/components/ui/SternLogo';
 import { Nav } from '@/components/ui/Nav';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'STERN gives direct access to Mercedes-AMG powertrain control: ECU, CPC, and datalogging in one platform.',
+  alternates: { canonical: '/about' },
+};
 
 export default function AboutPage() {
   return (

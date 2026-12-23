@@ -1,7 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SternLogo } from '@/components/ui/SternLogo';
 import { Nav } from '@/components/ui/Nav';
 import { FeatureCards } from '@/components/ui/FeatureCards';
+
+export const metadata: Metadata = {
+  title: 'Features',
+  description:
+    'ECU flash, CPC tuning, live datalogging, map switching, burble control and wireless OBD for Mercedes-AMG.',
+  alternates: { canonical: '/features' },
+};
 
 export default function FeaturesPage() {
   return (

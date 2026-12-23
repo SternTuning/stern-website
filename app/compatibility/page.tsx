@@ -1,7 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SternLogo } from '@/components/ui/SternLogo';
 import { Nav } from '@/components/ui/Nav';
 import { CompatibilityTable } from '@/components/ui/CompatibilityTable';
+
+export const metadata: Metadata = {
+  title: 'Compatibility',
+  description:
+    'Mercedes-AMG vehicles supported by the STERN tuning platform, with engine, ECU, CGW, CPC and release status.',
+  alternates: { canonical: '/compatibility' },
+};
 
 export default function CompatibilityPage() {
   return (
